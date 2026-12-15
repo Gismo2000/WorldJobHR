@@ -39,6 +39,24 @@ def initialize():
             raise SystemExit(
                 f"Port {PORT} is in use. Set up an external database as described in README."
             ) from None
+    # initdb on Windows runs under a restricted token. An elevated account
+    # can otherwise have access only through the disabled Administrators group.
+    if os.name == "nt":
+        import win32api
+        import win32con
+        import win32security
+
+        token = win32security.OpenProcessToken(win32api.GetCurrentProcess(), win32con.TOKEN_QUERY)
+        try:
+            user = win32security.GetTokenInformation(token, win32security.TokenUser)[0]
+        finally:
+            token.Close()
+        sid = win32security.ConvertSidToStringSid(user)
+        subprocess.run(
+            ["icacls.exe", STATE, "/grant", f"*{sid}:(OI)(CI)F"],
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
     password = secrets.token_urlsafe(36)
     with tempfile.NamedTemporaryFile(mode="w", dir=STATE, delete=False) as handle:
         handle.write(password + "\n")
