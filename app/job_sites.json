@@ -1,0 +1,240 @@
+{
+  "KZ": [
+    "https://hh.kz",
+    "https://enbek.kz",
+    "https://rabota.kz",
+    "https://qSamruk.kz",
+    "https://olx.kz/rabota/"
+  ],
+  "RU": [
+    "https://hh.ru",
+    "https://superjob.ru",
+    "https://trudvsem.ru",
+    "https://rabota.ru",
+    "https://avito.ru/rossiya/vakansii"
+  ],
+  "BY": [
+    "https://rabota.by",
+    "https://gsz.gov.by",
+    "https://praca.by",
+    "https://joblab.by",
+    "https://belmeta.com"
+  ],
+  "UZ": [
+    "https://hh.uz",
+    "https://ish.mehnat.uz",
+    "https://olx.uz/rabota/",
+    "https://ishkop.uz",
+    "https://cloz.uz"
+  ],
+  "KG": [
+    "https://headhunter.kg",
+    "https://jumush.gov.kg",
+    "https://job.kg",
+    "https://lalafo.kg/kyrgyzstan/rabota",
+    "https://linkedin.com/jobs/search/?location=Kyrgyzstan"
+  ],
+  "AM": [
+    "https://staff.am",
+    "https://job.am",
+    "https://careercenter.am",
+    "https://list.am/category/29",
+    "https://linkedin.com/jobs/search/?location=Armenia"
+  ],
+  "AZ": [
+    "https://boss.az",
+    "https://jobsearch.az",
+    "https://hellojob.az",
+    "https://busy.az",
+    "https://linkedin.com/jobs/search/?location=Azerbaijan"
+  ],
+  "TJ": [
+    "https://somon.tj/vakansii/",
+    "https://kor.tj",
+    "https://rg.tj",
+    "https://tajikistan.hh.ru",
+    "https://linkedin.com/jobs/search/?location=Tajikistan"
+  ],
+  "TM": [
+    "https://isgar.com.tm/ru",
+    "https://business.com.tm/work/a/index?path=jobs",
+    "https://unjobs.org/duty_stations/turkmenistan",
+    "https://linkedin.com/jobs/search/?location=Turkmenistan",
+    "https://unjobnet.org/jobs/in/Turkmenistan"
+  ],
+  "MD": [
+    "https://rabota.md",
+    "https://delucru.md",
+    "https://joblist.md",
+    "https://angajat.md",
+    "https://999.md/ro/list/work"
+  ],
+  "GE": [
+    "https://jobs.ge",
+    "https://hr.ge",
+    "https://jobs.ss.ge",
+    "https://hr.gov.ge",
+    "https://linkedin.com/jobs/search/?location=Georgia"
+  ],
+  "DE": [
+    "https://www.arbeitsagentur.de/jobsuche/",
+    "https://www.stepstone.de",
+    "https://de.indeed.com",
+    "https://www.xing.com/jobs",
+    "https://www.linkedin.com/jobs/search/?location=Germany"
+  ],
+  "PL": [
+    "https://www.pracuj.pl",
+    "https://www.olx.pl/praca/",
+    "https://praca.gov.pl",
+    "https://www.praca.pl",
+    "https://pl.indeed.com"
+  ],
+  "FR": [
+    "https://candidat.francetravail.fr/offres/emploi",
+    "https://www.hellowork.com",
+    "https://www.apec.fr",
+    "https://fr.indeed.com",
+    "https://www.welcometothejungle.com/fr"
+  ],
+  "GB": [
+    "https://www.gov.uk/find-a-job",
+    "https://uk.indeed.com",
+    "https://www.reed.co.uk/jobs",
+    "https://www.totaljobs.com",
+    "https://www.cv-library.co.uk"
+  ],
+  "NL": [
+    "https://www.werk.nl",
+    "https://nl.indeed.com",
+    "https://www.nationalevacaturebank.nl",
+    "https://www.intermediair.nl",
+    "https://www.werkzoeken.nl"
+  ],
+  "ES": [
+    "https://www.infojobs.net",
+    "https://www.empleate.gob.es",
+    "https://es.indeed.com",
+    "https://www.infoempleo.com",
+    "https://es.computrabajo.com"
+  ],
+  "IT": [
+    "https://www.infojobs.it",
+    "https://it.indeed.com",
+    "https://www.lavoro.gov.it",
+    "https://www.subito.it/annunci-italia/vendita/offerte-lavoro/",
+    "https://www.linkedin.com/jobs/search/?location=Italy"
+  ],
+  "CZ": [
+    "https://www.jobs.cz",
+    "https://www.prace.cz",
+    "https://www.uradprace.cz",
+    "https://www.pracezarohem.cz",
+    "https://cz.indeed.com"
+  ],
+  "PT": [
+    "https://www.net-empregos.com",
+    "https://iefponline.iefp.pt",
+    "https://pt.indeed.com",
+    "https://www.emprego.sapo.pt",
+    "https://www.linkedin.com/jobs/search/?location=Portugal"
+  ],
+  "AT": [
+    "https://www.ams.at/arbeitsuchende/arbeitslos-was-tun/jobsuche-online-und-mobil",
+    "https://www.karriere.at",
+    "https://www.stepstone.at",
+    "https://www.willhaben.at/jobs/",
+    "https://at.indeed.com"
+  ],
+  "CH": [
+    "https://www.jobs.ch",
+    "https://www.job-room.ch",
+    "https://www.jobup.ch",
+    "https://www.jobscout24.ch",
+    "https://ch.indeed.com"
+  ],
+  "LT": [
+    "https://www.cvbankas.lt",
+    "https://www.cvonline.lt",
+    "https://www.cvmarket.lt",
+    "https://uzt.lt",
+    "https://www.cv.lt"
+  ],
+  "LV": [
+    "https://www.cv.lv",
+    "https://www.cvmarket.lv",
+    "https://cvvp.nva.gov.lv",
+    "https://www.visidarbi.lv",
+    "https://www.ss.com/lv/work/are-required/"
+  ],
+  "EE": [
+    "https://www.cvkeskus.ee",
+    "https://www.cv.ee",
+    "https://www.tootukassa.ee",
+    "https://www.kandideeri.ee",
+    "https://www.linkedin.com/jobs/search/?location=Estonia"
+  ],
+  "FI": [
+    "https://tyomarkkinatori.fi",
+    "https://duunitori.fi",
+    "https://www.jobly.fi",
+    "https://www.kuntarekry.fi",
+    "https://www.linkedin.com/jobs/search/?location=Finland"
+  ],
+  "SE": [
+    "https://arbetsformedlingen.se/platsbanken/",
+    "https://www.jobbsafari.se",
+    "https://se.indeed.com",
+    "https://www.offentligajobb.se",
+    "https://www.linkedin.com/jobs/search/?location=Sweden"
+  ],
+  "RS": [
+    "https://poslovi.infostud.com",
+    "https://www.nsz.gov.rs",
+    "https://www.helloworld.rs",
+    "https://www.poslovi.rs",
+    "https://rs.jooble.org"
+  ],
+  "UA": [
+    "https://www.work.ua",
+    "https://robota.ua",
+    "https://www.dcz.gov.ua",
+    "https://djinni.co/jobs/",
+    "https://jobs.dou.ua"
+  ],
+  "US": [
+    "https://www.indeed.com",
+    "https://www.linkedin.com/jobs/search/?location=United+States",
+    "https://www.glassdoor.com/Job/",
+    "https://www.ziprecruiter.com/jobs",
+    "https://www.usajobs.gov"
+  ],
+  "CA": [
+    "https://www.jobbank.gc.ca",
+    "https://ca.indeed.com",
+    "https://www.linkedin.com/jobs/search/?location=Canada",
+    "https://www.workopolis.com",
+    "https://www.jobillico.com"
+  ],
+  "MX": [
+    "https://www.occ.com.mx",
+    "https://mx.computrabajo.com",
+    "https://www.empleo.gob.mx",
+    "https://mx.indeed.com",
+    "https://www.linkedin.com/jobs/search/?location=Mexico"
+  ],
+  "BR": [
+    "https://www.vagas.com.br",
+    "https://www.catho.com.br",
+    "https://br.indeed.com",
+    "https://www.infojobs.com.br",
+    "https://www.linkedin.com/jobs/search/?location=Brazil"
+  ],
+  "AR": [
+    "https://www.bumeran.com.ar",
+    "https://ar.computrabajo.com",
+    "https://www.zonajobs.com.ar",
+    "https://ar.indeed.com",
+    "https://www.linkedin.com/jobs/search/?location=Argentina"
+  ]
+}

@@ -1,0 +1,40 @@
+name: Windows checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.15'
+      - name: Install locked dependencies
+        run: uv sync --locked --python 3.12
+      - name: Check JavaScript
+        run: |
+          foreach ($script in Get-ChildItem web -Filter *.js) {
+            node --check $script.FullName
+            if ($LASTEXITCODE) { exit 1 }
+          }
+      - name: Create temporary PostgreSQL
+        run: |
+          .venv/Scripts/python manage.py init
+          if ($LASTEXITCODE) { exit 1 }
+          .venv/Scripts/python manage.py db-start
+      - name: Run regression suite
+        run: .venv/Scripts/python -m unittest discover -s evals -p "test_*.py" -v
+      - name: Test interface in Chrome
+        run: .venv/Scripts/python -m evals.browser_career
+      - name: Stop temporary PostgreSQL
+        if: always()
+        run: |
+          if (Test-Path .runtime/postgres/PG_VERSION) {
+            .venv/Scripts/python manage.py db-stop
+          }

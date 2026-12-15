@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <title>WorldJobHR · Карьерный ассистент</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <link href="style.css" rel="stylesheet">
+  <link href="career.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="top-line">
+      <h1>WorldJobHR</h1>
+      <button id="open-model" type="button" aria-haspopup="dialog"><span id="active-model"></span>Модель и API ⚙</button>
+    </div>
+    <p>Вакансии, документы и подготовка к интервью</p>
+  </header>
+  <dialog id="model-dialog" aria-labelledby="model-title">
+    <form id="model-form" autocomplete="off">
+      <div class="top-line">
+        <h2 id="model-title">Модель и API</h2>
+        <button type="button" id="close-model" aria-label="Закрыть">×</button>
+      </div>
+      <p id="model-current"></p>
+      <fieldset id="model-fields">
+        <label>Провайдер
+          <select id="model-provider">
+            <option value="local">Локальная Qwen · Ollama</option>
+            <option value="codex">OpenAI / Codex · Responses API</option>
+            <option value="claude">Claude · Anthropic Messages</option>
+            <option value="cloud">Cloud · OpenAI Chat Completions</option>
+          </select>
+        </label>
+        <p id="model-help"></p>
+        <div id="remote-fields" hidden>
+          <label>Адрес API<input id="model-url" type="url" required maxlength="500" spellcheck="false" placeholder="https://api.example.com/v1"></label>
+          <label>Идентификатор модели<input id="model-name" required maxlength="180" spellcheck="false" placeholder="Имя модели из кабинета провайдера"></label>
+          <label>Ключ API<input id="model-key" type="password" maxlength="4096" autocomplete="new-password" spellcheck="false"></label>
+          <small id="key-note"></small>
+          <label class="choice"><input id="model-background" type="checkbox">Также использовать API для автоматической оценки всей подборки при подключении и обновлениях. По умолчанию оценки считает Qwen локально.</label>
+          <label class="choice"><input id="model-consent" type="checkbox" required>Разрешаю отправлять выбранному API сообщения, результаты инструментов и текст резюме для анализа. Провайдер может взимать плату за запросы.</label>
+          <small>Проверка отправит один короткий запрос без личных данных. При смене подключения начнётся новый диалог.</small>
+        </div>
+        <div class="model-actions">
+          <button type="button" id="forget-model" hidden>Удалить профиль</button>
+          <button id="save-model">Проверить и подключить</button>
+        </div>
+      </fieldset>
+      <p id="model-result" role="status"></p>
+    </form>
+  </dialog>
+
+  <div class="error hidden" id="error" role="alert"></div>
+
+  <main>
+    <nav class="tabs" aria-label="Разделы">
+      <button data-tab="home">Обзор</button>
+      <button data-tab="chats">Чаты</button>
+      <button data-tab="vacancies" class="active">Вакансии</button>
+      <button data-tab="sources">Источники</button>
+      <button data-tab="favorites">Избранное</button>
+      <button data-tab="applications">Отклики <span id="apps-count"></span></button>
+      <button data-tab="resume">Резюме</button>
+      <button data-tab="docs">Документы</button>
+      <button data-tab="practice">Собеседования</button>
+      <button data-tab="stats">Аналитика</button>
+      <button data-tab="inbox">Уведомления <span id="unread"></span></button>
+      <button data-tab="memory">Моя память</button>
+      <button data-tab="engines">Модели и расходы</button>
+    </nav>
+    <aside aria-label="Рабочая область">
+      <section id="tab-home" class="tab pane hidden"></section>
+      <section id="tab-stats" class="tab pane hidden"></section>
+      <section id="tab-favorites" class="tab pane hidden"><h2>Избранное</h2><ul class="list" id="favorites"></ul></section>
+      <section id="tab-docs" class="tab pane hidden"></section>
+      <section id="tab-practice" class="tab pane hidden"></section>
+      <section id="tab-inbox" class="tab pane hidden"></section>
+      <section id="tab-memory" class="tab pane hidden"></section>
+      <section id="tab-engines" class="tab pane hidden"></section>
+      <section id="tab-sources" class="tab pane hidden"><h2>Источники вакансий</h2><p>Для активного поиска. Можно добавить адрес карьерной страницы, RSS или доски Greenhouse и Lever.</p><div id="source-slot"></div><div id="runs"></div></section>
+      <section id="tab-chats" class="tab hidden">
+        <div class="chat-actions">
+          <button id="new-chat" type="button">＋ Новый чат</button>
+          <input id="chat-search" type="search" maxlength="120" placeholder="Поиск по переписке" aria-label="Поиск по переписке">
+        </div>
+        <ul id="chat-list" aria-label="История чатов"></ul>
+        <p id="chats-empty" class="hidden"></p>
+      </section>
+      <section id="tab-vacancies" class="tab">
+        <form id="search-form">
+          <div class="row"><select id="search-profile" aria-label="Сохранённые поиски"></select><button type="button" id="copy-profile">＋ Сохранить как</button><button type="button" id="drop-profile" title="Удалить поиск">Удалить</button></div>
+          <div class="row"><input id="query" aria-label="Профессия или навык" required maxlength="80" placeholder="Например, Python"><button id="find">Найти</button></div>
+          <input id="extra" class="hidden" placeholder="Второй запрос" maxlength="80" aria-label="Второй запрос">
+          <details id="geo"><summary id="geo-title">Страны поиска</summary><div id="countries"></div></details>
+          <label>Автообновление <select id="interval"><option value="0">выключено</option><option value="1">каждый час</option><option value="3">каждые 3 часа</option><option value="6">каждые 6 часов</option><option value="12">каждые 12 часов</option><option value="24">каждый день</option></select></label>
+          <details><summary>Фильтры и расширение поиска</summary><div id="filters" class="form-grid"></div></details>
+          <small>«Найти» обновляет активный поиск. «Сохранить как» создаёт отдельную подборку.</small>
+          <div id="summary" role="status"></div>
+          <div id="progress" role="status"></div>
+          <button type="button" class="hidden" id="retry">Повторить оценку</button>
+          <button id="go-profile" type="button">Подобрать по резюме</button>
+          <div id="source-home"></div><details id="source-editor"><summary>Источники и веб-поиск</summary>
+            <label>Сайты страны <select id="site-country"></select></label>
+            <button type="button" id="add-site" aria-label="Добавить свой сайт">+ Добавить сайт</button>
+            <div id="site-editor" class="hidden">
+              <input id="site-url" type="text" inputmode="url" aria-label="Адрес сайта" placeholder="https://example.com/careers" maxlength="500">
+              <button type="button" id="save-site">Сохранить</button>
+              <p id="site-error" role="status"></p>
+            </div>
+            <ul id="site-list" class="list"></ul>
+            <p id="site-mode" class="meta"></p>
+            <small>Если сайт не отдаёт карточки, приложение ищет ссылки на него в веб-выдаче.</small>
+            <div id="providers"></div>
+          </details>
+        </form>
+        <ul id="vacancies" class="list"></ul></section>
+      <section id="tab-applications" class="tab hidden">
+        <p class="meta">Перетаскивайте карточки или выбирайте этап в меню. Доска не отправляет отклики работодателям.</p>
+        <div id="applications" class="list"></div>
+      </section>
+      <section id="tab-resume" class="tab hidden"><div class="profile">
+        <h2>Подбор по резюме</h2>
+        <p>Текст извлекается из файла локально. Выбранная модель предложит два поисковых запроса по вашему опыту.</p>
+        <label id="upload-zone">
+          <strong>Выберите файл или перетащите сюда</strong>
+          <small>PDF, Word или изображение с VL · до 10 МБ</small>
+          <input type="file" id="file" accept=".pdf,.docx,.doc,.png,.jpg,.jpeg,.webp">
+        </label>
+        <p id="file-status" role="status"></p>
+        <details id="editor" open><summary>Текст резюме</summary>
+          <textarea id="resume" maxlength="30000" aria-label="Текст резюме" rows="7" placeholder="Или вставьте текст резюме сюда"></textarea>
+        </details>
+        <div id="destination"></div>
+        <p id="plan-summary"></p>
+        <div id="plan" class="hidden">
+          <label>Должность<input id="role" maxlength="80"></label>
+          <label>Дополнительный запрос<input id="skill" maxlength="80"></label>
+          <small>На сайты уйдут только запросы и выбранные страны. Проверьте поисковые слова перед запуском.</small>
+        </div>
+        <button id="version" type="button">Сохранить отдельную версию</button><button id="plan-button">Определить запросы</button>
+        <button id="match-button" class="hidden">Сохранить и подобрать вакансии</button>
+        <div class="row"><button id="save-profile">Только сохранить</button><button id="clear-profile">Удалить</button></div>
+        <p id="saved" role="status"></p>
+        <small>Процент отражает оценку модели. Учитываются навыки, задачи, опыт и доступные условия из профиля. Неизвестные условия пропускаются.</small>
+        </div></section>
+    </aside>
+
+    <section aria-label="Диалог с ассистентом" class="chat">
+      <div class="chat-heading">
+        <div><h2 id="chat-title">Новый чат</h2><small id="chat-status" role="status">Память в пределах этого чата</small></div>
+        <select id="chat-engine" aria-label="Модель диалога"><option value="">Основная модель</option></select>
+        <button type="button" id="new-dialog" aria-label="Начать новый диалог" title="Новый чат">＋</button>
+      </div>
+      <div class="messages" id="messages" role="log">
+        <div class="hint">
+          <strong>С чего начнём?</strong><span>Задайте вопрос или выберите пример.</span>
+          <button class="prompt">Найди в интернете свежие вакансии Python на hh.kz и покажи ссылки</button>
+          <button class="prompt">Какие вакансии в моей подборке допускают удалённую работу?</button>
+          <button class="prompt">Какие навыки чаще всего нужны в выбранных вакансиях?</button>
+        </div>
+      </div>
+      <form id="chat-form" autocomplete="off">
+        <textarea id="input" rows="3" maxlength="30000" aria-label="Сообщение" placeholder="Напиши сообщение или вставь вакансию… (Enter — отправить, Shift+Enter — новая строка)"></textarea>
+        <button type="button" id="stop-turn" hidden>Стоп</button><button type="submit" id="send">Отправить</button>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="chat-action">
+    <form id="action-form">
+      <h2 id="action-title"></h2>
+      <input id="rename-chat" maxlength="100" aria-label="Название чата" required>
+      <p id="delete-notice">Все сообщения и память этого чата будут удалены без возможности восстановления. Вакансии и отклики сохранятся.</p>
+      <div class="row"><button id="cancel-action" type="button">Отмена</button><button id="accept-action">Сохранить</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+  <script src="career.js?v=6"></script>
+  <script src="chats.js?v=4"></script>
+  <script src="model.js?v=chats"></script>
+</body>
+</html>
